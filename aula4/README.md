@@ -61,11 +61,11 @@ Os blocos 1, 2 e 4 rodam sem nada instalado além do JDK.
 ```bash
 cd aula4/mavenproject1
 mvn compile
-mvn exec:java -Dexec.mainClass=br.univate.TelaBasicaDialog
-mvn exec:java -Dexec.mainClass=br.univate.FormularioDialog
-mvn exec:java -Dexec.mainClass=br.univate.TabelaDialog
-mvn exec:java -Dexec.mainClass=br.univate.EventosDialog
-mvn exec:java -Dexec.mainClass=br.univate.ProdutoDialog
+mvn exec:java -Dexec.mainClass=br.univates.TelaBasicaDialog
+mvn exec:java -Dexec.mainClass=br.univates.FormularioDialog
+mvn exec:java -Dexec.mainClass=br.univates.TabelaDialog
+mvn exec:java -Dexec.mainClass=br.univates.EventosDialog
+mvn exec:java -Dexec.mainClass=br.univates.ProdutoDialog
 ```
 
 O `pom.xml` já roda `ProdutoDialog` por padrão, então `mvn exec:java`

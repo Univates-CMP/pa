@@ -1,4 +1,4 @@
-package br.univate;
+package br.univates;
 
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;

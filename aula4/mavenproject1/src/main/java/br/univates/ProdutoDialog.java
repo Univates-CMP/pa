@@ -1,4 +1,4 @@
-package br.univate;
+package br.univates;
 
 
 import org.apache.commons.validator.GenericValidator;

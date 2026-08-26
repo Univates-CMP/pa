@@ -1,4 +1,4 @@
-package br.univate;
+package br.univates;
 
 /*
  * Aula 4 - Bloco 1: Primeiros passos com o NetBeans GUI Builder.

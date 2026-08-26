@@ -1,4 +1,4 @@
-package br.univate;
+package br.univates;
 
 /*
  * Aula 4 - Bloco 2: Campos de entrada gerados pela IDE.

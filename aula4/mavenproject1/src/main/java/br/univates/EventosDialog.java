@@ -1,4 +1,4 @@
-package br.univate;
+package br.univates;
 
 /*
  * Aula 4 - Bloco 4: Como os eventos são gerados.
