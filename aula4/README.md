@@ -40,7 +40,7 @@ os outros dois botões são ligados à mão no construtor.
 
 ## Abrindo no NetBeans
 
-Abra o projeto (`aula4/mavenproject1`) e dê duplo-clique em qualquer uma
+Abra o projeto (`aula4`) e dê duplo-clique em qualquer uma
 das telas na aba Projects. Como o `.form` está junto do `.java`, a IDE
 abre com as abas **Source** e **Design** — o Design view mostra a tela
 montada, e você pode arrastar componentes, mudar textos e gerar eventos
@@ -59,7 +59,7 @@ Os blocos 1, 2 e 4 rodam sem nada instalado além do JDK.
 ## Como rodar
 
 ```bash
-cd aula4/mavenproject1
+cd aula4
 mvn compile
 mvn exec:java -Dexec.mainClass=br.univates.TelaBasicaDialog
 mvn exec:java -Dexec.mainClass=br.univates.FormularioDialog
