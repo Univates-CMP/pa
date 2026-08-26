@@ -1,6 +1,7 @@
 package br.univate;
 
 
+import org.apache.commons.validator.GenericValidator;
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
 
