@@ -31,7 +31,10 @@ public class MenuProdutos {
     }
 
     static void cadastrar() {
-        try (Connection conexao = DriverManager.getConnection(URL, USUARIO, SENHA)) {
+        Connection conexao = conectar();
+        if (conexao == null) return;
+
+        try {
             String nome = Entrada.leiaString("Nome do produto:");
             double preco = Entrada.leiaDouble("Preço do produto:");
 
@@ -44,13 +47,17 @@ public class MenuProdutos {
             System.out.println("Produto cadastrado: " + nome);
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            fechar(conexao);
         }
     }
 
     static void listar() {
+        Connection conexao = conectar();
+        if (conexao == null) return;
+
         String sql = "SELECT nome, preco FROM produto";
-        try (Connection conexao = DriverManager.getConnection(URL, USUARIO, SENHA);
-             Statement stmt = conexao.createStatement();
+        try (Statement stmt = conexao.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
@@ -58,11 +65,16 @@ public class MenuProdutos {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            fechar(conexao);
         }
     }
 
     static void atualizar() {
-        try (Connection conexao = DriverManager.getConnection(URL, USUARIO, SENHA)) {
+        Connection conexao = conectar();
+        if (conexao == null) return;
+
+        try {
             int id = Entrada.leiaInt("ID do produto:");
             double novoPreco = Entrada.leiaDouble("Novo preço:");
 
@@ -75,11 +87,16 @@ public class MenuProdutos {
             System.out.println(linhas == 0 ? "Produto não encontrado." : "Produto atualizado!");
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            fechar(conexao);
         }
     }
 
     static void remover() {
-        try (Connection conexao = DriverManager.getConnection(URL, USUARIO, SENHA)) {
+        Connection conexao = conectar();
+        if (conexao == null) return;
+
+        try {
             int id = Entrada.leiaInt("ID do produto a remover:");
             boolean confirma = Entrada.leiaBoolean(
                 "Tem certeza que deseja remover o produto " + id + "?"
@@ -94,6 +111,26 @@ public class MenuProdutos {
             } else {
                 System.out.println("Operação cancelada.");
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            fechar(conexao);
+        }
+    }
+
+    static Connection conectar() {
+        try {
+            return DriverManager.getConnection(URL, USUARIO, SENHA);
+        } catch (SQLException e) {
+            System.out.println("Não foi possível conectar ao banco de dados.");
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    static void fechar(Connection conexao) {
+        try {
+            conexao.close();
         } catch (SQLException e) {
             e.printStackTrace();
         }
