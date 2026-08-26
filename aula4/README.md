@@ -49,9 +49,18 @@ com duplo-clique normalmente.
 ## Pré-requisitos
 
 Os mesmos da aula 3: PostgreSQL rodando localmente, com o banco
-`loja_avancada` e a tabela `produto` (criados na aula 2). Ajuste
-`URL`, `USUARIO` e `SENHA` no topo de `TabelaDialog.java` e
-`ProdutoDialog.java` se o seu ambiente for diferente.
+`loja_avancada` e a tabela `produto` (criados na aula 2, pelos scripts
+em `aula2/`). As credenciais estão no topo de `TabelaDialog.java` e
+`ProdutoDialog.java` — usuário `postgres`, senha `postgres`. Ajuste
+`URL`, `USUARIO` e `SENHA` se o seu ambiente for diferente.
+
+Se der erro ao abrir, o SQLState diz onde está o problema:
+`08001` o servidor não está no ar, `28P01` senha errada,
+`3D000` o banco `loja_avancada` não existe (rode os scripts da aula 2),
+`42P01` a tabela `produto` não existe.
+
+Todo acesso ao banco usa `PreparedStatement`, inclusive os SELECTs sem
+parâmetro — é o padrão da disciplina desde a aula 3.
 
 Só o bloco 3 (`TabelaDialog`) e o bloco 5 (`ProdutoDialog`) usam banco.
 Os blocos 1, 2 e 4 rodam sem nada instalado além do JDK.

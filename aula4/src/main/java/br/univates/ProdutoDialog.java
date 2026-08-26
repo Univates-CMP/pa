@@ -30,7 +30,7 @@ public class ProdutoDialog extends javax.swing.JDialog {
 
     private static final String URL = "jdbc:postgresql://localhost:5432/loja_avancada";
     private static final String USUARIO = "postgres";
-    private static final String SENHA = "minhaSenha";
+    private static final String SENHA = "postgres";
 
     /**
      * Creates new form ProdutoDialog
@@ -317,8 +317,8 @@ public class ProdutoDialog extends javax.swing.JDialog {
 
         String sql = "SELECT id, nome, preco FROM produto ORDER BY id";
         try (Connection conexao = DriverManager.getConnection(URL, USUARIO, SENHA);
-             Statement stmt = conexao.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = conexao.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
                 modelo.addRow(new Object[]{

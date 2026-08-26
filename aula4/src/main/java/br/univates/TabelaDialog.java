@@ -23,7 +23,7 @@ public class TabelaDialog extends javax.swing.JDialog {
 
     private static final String URL = "jdbc:postgresql://localhost:5432/loja_avancada";
     private static final String USUARIO = "postgres";
-    private static final String SENHA = "minhaSenha";
+    private static final String SENHA = "postgres";
 
     public TabelaDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -79,8 +79,10 @@ public class TabelaDialog extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     /**
-     * Não gerado pelo Form Editor: executa o SELECT (igual à aula 3) e
-     * preenche a tabela linha por linha com model.addRow(...).
+     * Não gerado pelo Form Editor: executa o SELECT com PreparedStatement
+     * (mesmo padrão da aula 3) e preenche a tabela linha por linha com
+     * model.addRow(...). Mesmo sem parâmetros, usamos prepareStatement:
+     * é o padrão que seguimos em todo acesso ao banco.
      */
     private void carregarTabela() {
         DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
@@ -88,8 +90,8 @@ public class TabelaDialog extends javax.swing.JDialog {
 
         String sql = "SELECT id, nome, preco FROM produto ORDER BY id";
         try (Connection conexao = DriverManager.getConnection(URL, USUARIO, SENHA);
-             Statement stmt = conexao.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = conexao.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
                 modelo.addRow(new Object[]{
